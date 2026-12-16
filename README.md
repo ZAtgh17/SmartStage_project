@@ -40,7 +40,7 @@ API sur http://localhost:3000. (Windows PowerShell : `copy .env.example .env`.)
 `prisma db push` synchronise le modèle `schema.prisma` avec MySQL (crée la table `stages`).
 
 ### 3. Données initiales
-Dans phpMyAdmin, base `smartstage`, onglet SQL : exécuter `backend/prisma/seed.sql`.
+Dans phpMyAdmin, base `smartstage`, onglet SQL : exécuter `backend/docs/seed.sql`.
 
 ### 4. Frontend
 ```bash
@@ -65,6 +65,7 @@ Interface sur http://localhost:5173.
 
 ![Liste](docs/captures/liste.png)
 ![Détails](docs/captures/details.png)
-![Formulaire](docs/captures/formulaire.png)
+![Formulaire](docs/captures/formulaires.png)
 ![phpMyAdmin](docs/captures/phpmyadmin.png)
-![Thunder Client](docs/captures/thunder-client.png)
+![Postman](docs/captures)
+![Architecture](docs/captures/Architecture.jpeg)
