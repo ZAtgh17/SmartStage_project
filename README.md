@@ -4,15 +4,22 @@ Application de gestion des offres de stage (React + NestJS + Prisma + MySQL).
 
 **Étudiant(e) :**  TOUGHZA Zahira
 
+
+
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[React + Vite + Tailwind<br/>:5173] -- HTTP/JSON --> B[NestJS<br/>Controller]
-    B --> C[Service]
-    C --> D[Prisma]
-    D --> E[(MySQL<br/>smartstage)]
-```
+React → Controller NestJS → Service NestJS → Prisma → MySQL, avec réponse JSON vers React. Le frontend et le backend sont deux projets indépendants.
+
+## Technologies
+
+React 19, Vite, Tailwind CSS v4 | NestJS 11, Prisma 6 | MySQL (XAMPP) | Node.js 22 LTS, pnpm 10
+
+
+## Fonctionnalités
+Liste des offres, recherche par titre, filtre par ville, réinitialisation, compteur de résultats
+Détails d'une offre
+Ajout, modification et suppression (avec confirmation)
+Gestion du chargement et des erreurs, interface responsive
 
 ## Prérequis
 
