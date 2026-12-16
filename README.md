@@ -75,4 +75,4 @@ Interface sur http://localhost:5173.
 ![Formulaire](docs/captures/formulaires.png)
 ![phpMyAdmin](docs/captures/phpmyadmin.png)
 ![Postman](docs/captures)
-![Architecture](docs/captures/Architecture.jpeg)
+![Architecture](docs/captures/Architecture.png)
