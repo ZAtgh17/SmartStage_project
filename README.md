@@ -1,0 +1,70 @@
+# SmartStage
+
+Application de gestion des offres de stage (React + NestJS + Prisma + MySQL).
+
+**Étudiant(e) :**  TOUGHZA Zahira
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[React + Vite + Tailwind<br/>:5173] -- HTTP/JSON --> B[NestJS<br/>Controller]
+    B --> C[Service]
+    C --> D[Prisma]
+    D --> E[(MySQL<br/>smartstage)]
+```
+
+## Prérequis
+
+- Node.js 22 LTS
+- pnpm 10 (`npm install -g pnpm@10`)
+- XAMPP (Apache + MySQL) et phpMyAdmin
+
+## Installation
+
+### 1. Base de données vide
+Démarrer MySQL dans XAMPP, ouvrir phpMyAdmin et créer une base vide `smartstage`
+(`utf8mb4_general_ci`). Ne créer aucune table.
+
+### 2. Backend
+```bash
+cd backend
+pnpm install
+cp .env.example .env
+pnpm prisma generate
+pnpm prisma db push
+pnpm start:dev
+```
+API sur http://localhost:3000. (Windows PowerShell : `copy .env.example .env`.)
+
+`prisma db push` synchronise le modèle `schema.prisma` avec MySQL (crée la table `stages`).
+
+### 3. Données initiales
+Dans phpMyAdmin, base `smartstage`, onglet SQL : exécuter `backend/prisma/seed.sql`.
+
+### 4. Frontend
+```bash
+cd frontend
+pnpm install
+pnpm dev
+```
+Interface sur http://localhost:5173.
+
+## API REST
+
+| Méthode | Route | Fonctionnalité |
+|---|---|---|
+| GET | /stages | Liste des offres |
+| GET | /stages/:id | Détails |
+| GET | /stages/ville/:ville | Filtrage par ville |
+| POST | /stages | Ajout |
+| PATCH | /stages/:id | Modification |
+| DELETE | /stages/:id | Suppression |
+
+## Captures
+
+![Liste](docs/captures/liste.png)
+![Détails](docs/captures/details.png)
+![Formulaire](docs/captures/formulaire.png)
+![phpMyAdmin](docs/captures/phpmyadmin.png)
+![Thunder Client](docs/captures/thunder-client.png)
